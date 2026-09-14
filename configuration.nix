@@ -60,6 +60,9 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
   };
+
+  # Login automatically
+  services.getty.autologinUser = "izzy";
  
   # Environment Variables
   environment.sessionVariables = {
@@ -85,7 +88,6 @@
     grim
     slurp
     waybar
-    xwayland-satellite
     swaynotificationcenter
     swayidle
     swaylock
@@ -104,9 +106,13 @@
   ];
 
   # Programs W/ Modules
-  programs.niri.enable = true;
   programs.fish.enable = true;
   programs.steam.enable = true;
+
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
 
   # Security
   security.rtkit.enable = true;
