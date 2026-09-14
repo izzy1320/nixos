@@ -101,6 +101,7 @@
     brave-origin
     xdg-utils
     xdg-user-dirs
+    vesktop
     mpv
     yt-dlp
   ];
@@ -112,6 +113,14 @@
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
+  };
+
+  # XDG Portals (I hate these)
+  xdg.portal = { 
+    enable = true;
+    wlr.enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    config.common.default = "*";
   };
 
   # Security
