@@ -82,7 +82,6 @@
     wlogout
     starship
     fastfetch
-    protonup-qt
     helix
     nwg-look
     btop-cuda
