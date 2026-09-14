@@ -109,7 +109,11 @@
 
   # Programs W/ Modules
   programs.fish.enable = true;
-  programs.steam.enable = true;
+
+  programs.steam = {
+    enable = true;
+    extraCompatPacakges = [ pkgs.proton-ge-bin ];
+  };
 
   programs.sway = {
     enable = true;
