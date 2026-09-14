@@ -78,6 +78,7 @@
     wl-clipboard
     pavucontrol
     adwaita-icon-theme
+    kdePackages.breeze
     wlogout
     starship
     fastfetch
