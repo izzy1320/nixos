@@ -14,7 +14,7 @@
   boot.loader.systemd-boot.configurationLimit = 10;
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelParams = [ "intel_pstate=active" ];
   boot.kernelModules = [ "ntsync" ];
 
