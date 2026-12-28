@@ -4,6 +4,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./audio.nix
       inputs.umbriel.nixosModules.default
       inputs.luciole.nixosModules.default
     ];
