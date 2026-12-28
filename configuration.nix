@@ -15,13 +15,19 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelParams = [ "intel_pstate=active" ];
+  #boot.kernelParams = [ "intel_pstate=active" ];
   boot.kernelModules = [ "ntsync" ];
 
-  # Storage Schedules
+    # Storage scheduling
   services.udev.extraRules = ''
-   ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="none"
-   ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="bfq"
+    # NVMe SSDs
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="none"
+
+    # Mechanical drives
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*[!0-9]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+
+    # SATA SSDs
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*[!0-9]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
   '';
 
   boot.kernel.sysctl = {
@@ -218,7 +224,10 @@
   # Audio
   services.pipewire = {
     enable = true;
-    alsa.enable = true;
+    alsa = {
+      enable = true;
+      support32Bit = true;
+    };
     pulse.enable = true;
 
     extraConfig.pipewire."99-linein-to-usb" = {
