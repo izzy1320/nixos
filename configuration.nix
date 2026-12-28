@@ -221,68 +221,6 @@
    algorithm = "zstd";
    memoryPercent = 25;
   };
-
-  # Audio
-  services.pipewire = {
-    enable = true;
-    alsa = {
-      enable = true;
-      support32Bit = true;
-    };
-    pulse.enable = true;
-
-    extraConfig.pipewire."99-linein-to-usb" = {
-      "context.objects" = [
-        {
-          factory = "adapter";
-          args = {
-            "factory.name" = "support.null-audio-sink";
-            "node.name" = "Line-In";
-            "node.description" = "Motherboard Line-In";
-            "media.class" = "Audio/Sink";
-            "object.linger" = true;
-            "audio.position" = [ "FL" "FR" ];
-            "monitor.channel-volumes" = true;
-          };
-        }
-      ];
-      "context.modules" = [
-        # 1. Capture from Motherboard Line-In -> Send to the virtual "Line-In" sink
-        {
-          name = "libpipewire-module-loopback";
-          args = {
-            "capture.props" = {
-              "node.name" = "linein_hw_capture";
-              "target.object" = "alsa_input.pci-0000_00_1f.3.analog-stereo";
-              "node.passive" = false;
-            };
-            "playback.props" = {
-              "node.name" = "linein_virtual_feed";
-              "target.object" = "Line-In";
-              "node.passive" = false;
-            };
-          };
-        }
-        # 2. Monitor the virtual "Line-In" sink -> Send to Sound Blaster USB
-        {
-          name = "libpipewire-module-loopback";
-          args = {
-            "capture.props" = {
-              "node.name" = "linein_virtual_monitor";
-              "target.object" = "Line-In";
-              "stream.capture.sink" = true;
-              "node.passive" = false;
-            };
-            "playback.props" = {
-              "node.name" = "usb_headphones_playback";
-              "target.object" = "alsa_output.usb-Creative_Technology_Ltd_Sound_Blaster_Play__3_00170379-00.analog-stereo";
-              "node.passive" = false;
-            };
-          };
-        }
-      ];
-    };
-  };
  
 
   # FLAKES AND SHIIIIIIIII
