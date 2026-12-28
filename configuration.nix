@@ -25,16 +25,11 @@
   '';
 
   boot.kernel.sysctl = {
-   "kernel.sched_rt_runtime_us" = -1;
-   "kernel.split_lock_mitigate" = 0;
-   "vm.max_map_count" = 2097152;
-   "vm.dirty_bytes" = 268435456;
-   "vm.dirty_background_bytes" = 67108864;
-   "vm.vfs_cache_pressure" = 50;
-   "vm.swappiness" = 100;
-   "net.core.default_qdisc" = "fq";
-   "net.ipv4.tcp_congestion_control" = "bbr";
+   "vm.max_map_count" = 2147483642;
   };
+
+  # Intel CPU Performance
+  hardware.cpu.intel.updateMicrocode = true;
   
   # Intel Thermal Shits
   services.thermald.enable = true;
@@ -217,7 +212,7 @@
   zramSwap = {
    enable = true;
    algorithm = "zstd";
-   memoryPercent = 50;
+   memoryPercent = 25;
   };
 
   # Audio
