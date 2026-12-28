@@ -124,8 +124,6 @@
    adw-gtk3
    btop
    glib
-   gimp
-   xeyes
    usbutils
    wl-clipboard
    python3
